@@ -11,12 +11,12 @@ import Stripe from 'stripe';
 
 export function mailService() {
   return new external.mail.SendGridMailService(
-    getEnvString('SENDGRID_API_KEY', ''),
+    getEnvString('ADAPTER_CUSTOM_SENDGRID_API_KEY', ''),
   );
 }
 
 export function createStripeAPI() {
-  return new Stripe(getEnvString('ADAPTER_STRIPE_API_KEY', ''));
+  return new Stripe(getEnvString('ADAPTER_CUSTOM_STRIPE_API_KEY', ''));
 }
 
 export async function setSideEffectHandlers(

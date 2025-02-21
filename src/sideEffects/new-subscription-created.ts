@@ -19,7 +19,7 @@ export const setSubscriptionDataHandler = async (
   const organization = response.data as OrganizationResponse;
   const org = prefetchedData as Organization;
   const trialMonths = Number(
-    getEnvString('ADAPTER_FREE_TRIAL_PERIOD_IN_MONTHS', ''),
+    getEnvString('ADAPTER_CUSTOM_FREE_TRIAL_PERIOD_IN_MONTHS', ''),
   );
   const applicationUserInfo = org.customFields
     ?.application_user_info as ApplicationUserInfoCustomFields;
@@ -65,7 +65,7 @@ export const setSubscriptionDataHandler = async (
         collection_method: 'charge_automatically',
         items: [
           {
-            price: getEnvString('ADAPTER_SUBSCRIPTION_PRICE_ID', ''),
+            price: getEnvString('ADAPTER_CUSTOM_SUBSCRIPTION_PRICE_ID', ''),
           },
         ],
         metadata: {

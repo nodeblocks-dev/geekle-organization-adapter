@@ -148,14 +148,14 @@ export async function beforeStartService(
         path: '/webhook/subscription',
         validators: [
           createIsWebHookAuthenticateValidator(
-            getEnvString('ADAPTER_STRIPE_WEBHOOK_SECRET', ''),
+            getEnvString('ADAPTER_CUSTOM_STRIPE_WEBHOOK_SECRET', ''),
           ),
         ],
       },
       {
         handler: createPaymentDashboardLink(
           adapter,
-          getEnvString('ADAPTER_CUSTOMER_PORTAL_RETURN_URL', ''),
+          getEnvString('ADAPTER_CUSTOM_CUSTOMER_PORTAL_RETURN_URL', ''),
         ),
         method: 'post' as const,
         path: '/payment-dashboard',

@@ -24,7 +24,7 @@ export const sendApplicationConfirmationEmailToUserHandler: util.HandlerSideEffe
   const subject = '[Geekle] 利用申請を受け付けました';
   const to =
     organization.customFields.application_user_info.contact_email_address;
-  const from = getEnvString('ADAPTER_EMAIL_SENDER', '');
+  const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
   const didSend = await mailService().sendMail({
     from,
     html,

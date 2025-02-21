@@ -12,7 +12,7 @@ export const sendPaymentComplete = async (
   const applicationUserInfo = organization.customFields
     ?.application_user_info as ApplicationUserInfoCustomFields;
   const to = applicationUserInfo.contact_email_address;
-  const from = getEnvString('ADAPTER_EMAIL_SENDER', '');
+  const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
   const templateEmailBody = util.buildContentFromTemplateFile(
     'src/emails/templates/payment-complete.html',

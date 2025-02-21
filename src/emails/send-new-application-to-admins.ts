@@ -47,7 +47,7 @@ export const sendNewApplicationToAdminsHandler =
     );
     const subject = '[Geekle] 利用申請を受領しました';
     const to = results.value.map(user => user.email);
-    const from = getEnvString('ADAPTER_EMAIL_SENDER', '');
+    const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
     const mailData = {
       from,
       html,

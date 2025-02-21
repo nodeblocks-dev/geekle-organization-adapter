@@ -12,12 +12,12 @@ export const sendPaymentFailed = async (
   const applicationUserInfo = organization.customFields
     ?.application_user_info as ApplicationUserInfoCustomFields;
   const to = applicationUserInfo.contact_email_address;
-  const from = getEnvString('ADAPTER_EMAIL_SENDER', '');
+  const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
   const templateEmailBody = util.buildContentFromTemplateFile(
     'src/emails/templates/payment-failed.html',
     {
-      paymentLink: getEnvString('ADAPTER_CUSTOMER_PORTAL_URL', ''),
+      paymentLink: getEnvString('ADAPTER_CUSTOM_CUSTOMER_PORTAL_URL', ''),
     },
   );
   const subject = `[Geekle] ${invoice.id}の支払いに失敗しました`;

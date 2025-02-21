@@ -23,7 +23,7 @@ export const sendApplicationApproveDenyHandler = async (
   const organization = response.data as OrganizationResponse;
   const to =
     organization.customFields.application_user_info.contact_email_address;
-  const from = getEnvString('ADAPTER_EMAIL_SENDER', '');
+  const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
   if (
     !context.body.auditStatus ||

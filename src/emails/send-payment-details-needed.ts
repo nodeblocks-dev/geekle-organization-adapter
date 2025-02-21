@@ -13,7 +13,7 @@ export const sendPaymentDetailsNeeded = async (
   const applicationUserInfo = organization.customFields
     ?.application_user_info as ApplicationUserInfoCustomFields;
   const to = applicationUserInfo.contact_email_address;
-  const from = getEnvString('ADAPTER_EMAIL_SENDER', '');
+  const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
   const trialEndDate =
     subscription.trial_end ?? subscription.current_period_end;
@@ -25,7 +25,7 @@ export const sendPaymentDetailsNeeded = async (
       )
         .setZone('Asia/Tokyo')
         .toFormat('yyyy/M/d HH:mm')} JST`,
-      paymentLink: getEnvString('ADAPTER_CUSTOMER_PORTAL_URL', ''),
+      paymentLink: getEnvString('ADAPTER_CUSTOM_CUSTOMER_PORTAL_URL', ''),
     },
   );
   const subject = '[Geekle] クレジットカードの登録が必要です';
