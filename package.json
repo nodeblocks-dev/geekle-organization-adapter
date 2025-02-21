@@ -4,12 +4,10 @@
   "description": "Organization Adapter for geekle application",
   "main": "dist/index.js",
   "scripts": {
-    "start": "nbc adapter start",
-    "dev": "nbc adapter dev -i dist -e tsc",
-    "lint": "gts lint",
-    "clean": "gts clean",
+    "clean": "rm -rf dist",
     "build": "tsc",
-    "fix": "gts fix"
+    "start": "nbc adapter start",
+    "dev": "nbc adapter dev -i dist -e tsc"
   },
   "author": "Basal Inc.",
   "license": "UNLICENSED",
