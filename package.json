@@ -1,0 +1,31 @@
+{
+  "name": "geekle-organization-adapter",
+  "version": "1.0.0",
+  "description": "Organization Adapter for geekle application",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "start": "nbc adapter start",
+    "dev": "nbc adapter dev -i dist -e tsc",
+    "lint": "gts lint",
+    "clean": "gts clean",
+    "build": "tsc",
+    "fix": "gts fix"
+  },
+  "author": "Basal Inc.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@basaldev/blocks-backend-sdk": "^3.3.0",
+    "@basaldev/blocks-default-adapter-api": "^3.6.0",
+    "@basaldev/blocks-organization-service": "^3.0.3",
+    "@types/luxon": "^3.4.2",
+    "lodash.partial": "^4.2.1",
+    "luxon": "^3.5.0",
+    "stripe": "^17.6.0"
+  },
+  "devDependencies": {
+    "@basaldev/nodeblocks-cloud-sdk": "^0.4.0",
+    "@types/lodash.partial": "^4.2.9",
+    "gts": "^6.0.2",
+    "typescript": "5.1.6"
+  }
+}

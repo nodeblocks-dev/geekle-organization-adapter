@@ -1,0 +1,87 @@
+{
+  "schema": "1.0.0",
+  "type": "adapter",
+  "version": "1.0.0",
+  "configs": [
+    {
+      "displayName": "Stripe secret key",
+      "description": "Stripe secret key for the organization",
+      "type": "string",
+      "name": "ADAPTER_STRIPE_API_KEY",
+      "required": true,
+      "defaultValue": "",
+      "example": "sk_test_1234567890",
+      "reserved": false
+    },
+    {
+      "displayName": "Stripe webhook secret",
+      "description": "Secret key for the Stripe webhook",
+      "type": "string",
+      "name": "ADAPTER_STRIPE_WEBHOOK_SECRET",
+      "required": true,
+      "defaultValue": "",
+      "example": "whsec_1234567890",
+      "reserved": false
+    },
+    {
+      "displayName": "Stripe price Id",
+      "description": "Price Id inside Stripe for the subscription",
+      "type": "string",
+      "name": "ADAPTER_SUBSCRIPTION_PRICE_ID",
+      "required": true,
+      "defaultValue": "",
+      "example": "price_1234567890",
+      "reserved": false
+    },
+    {
+      "displayName": "Free trial period in months",
+      "description": "Number of months for the free trial period of the subscription",
+      "type": "number",
+      "name": "ADAPTER_FREE_TRIAL_PERIOD_IN_MONTHS",
+      "required": true,
+      "defaultValue": 1,
+      "example": "1",
+      "reserved": false
+    },
+    {
+      "displayName": "Stripe customer portal URL",
+      "description": "URL to the Stripe customer portal",
+      "type": "string",
+      "name": "ADAPTER_CUSTOMER_PORTAL_URL",
+      "required": true,
+      "defaultValue": "",
+      "example": "https://example.com",
+      "reserved": false
+    },
+    {
+      "displayName": "Stripe customer portal return URL",
+      "description": "URL to redirect the user to after they are done managing their account",
+      "type": "string",
+      "name": "ADAPTER_CUSTOMER_PORTAL_RETURN_URL",
+      "required": true,
+      "defaultValue": "",
+      "example": "https://example.com",
+      "reserved": false
+    },
+    {
+      "displayName": "Sendgrid API key",
+      "description": "Sendgrid API key for the organization",
+      "type": "string",
+      "name": "ADAPTER_SENDGRID_API_KEY",
+      "required": false,
+      "defaultValue": "",
+      "example": "SG.1234567890",
+      "reserved": false
+    },
+    {
+      "displayName": "Email sender",
+      "description": "Email sender for the organization",
+      "type": "string",
+      "name": "ADAPTER_EMAIL_SENDER",
+      "required": false,
+      "defaultValue": "",
+      "example": "dev@example.dev",
+      "reserved": false
+    }
+  ]
+}
