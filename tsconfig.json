@@ -1,23 +1,10 @@
 {
-  "extends": "./node_modules/gts/tsconfig-google.json",
+  "include": [
+    "src/**/*",
+  ],
   "compilerOptions": {
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
-    "declaration": true,
-    "forceConsistentCasingInFileNames": true,
-    "lib": ["es2021"],
-    "noEmitOnError": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitReturns": true,
-    "pretty": true,
-    "sourceMap": true,
-    "strict": true,
-    "target": "es2021",
+    "outDir": "dist",
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "outDir": "./dist",
-  },
-  "include": [
-    "src/**/*.ts",
-  ]
+  }
 }

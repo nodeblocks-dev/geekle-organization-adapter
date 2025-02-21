@@ -2,7 +2,7 @@
   "name": "geekle-organization-adapter",
   "version": "1.0.0",
   "description": "Organization Adapter for geekle application",
-  "main": "dist/src/index.js",
+  "main": "dist/index.js",
   "scripts": {
     "start": "nbc adapter start",
     "dev": "nbc adapter dev -i dist -e tsc",
@@ -25,7 +25,6 @@
   "devDependencies": {
     "@basaldev/nodeblocks-cloud-sdk": "^0.4.0",
     "@types/lodash.partial": "^4.2.9",
-    "gts": "^6.0.2",
     "typescript": "5.1.6"
   }
 }
