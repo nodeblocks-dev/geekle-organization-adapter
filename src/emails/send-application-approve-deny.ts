@@ -35,8 +35,9 @@ export const sendApplicationApproveDenyHandler = async (
 
   if (wasApproved) {
     subject = '[Geekle] 利用申請が承認されました';
-     //TODO: remove hardcoded url
-    templateEmailBody = sdk.util.buildContentFromTemplateFile(approvedEmailTemplate, {});
+    templateEmailBody = sdk.util.buildContentFromTemplateFile(approvedEmailTemplate, {
+      supplySiteUrl: getEnvString('ADAPTER_CUSTOM_SUPPLY_SITE_URL', ''),
+    });
   } else {
     subject = '[Geekle] 利用申請が却下されました';
     templateEmailBody = sdk.util.buildContentFromTemplateFile(rejectedEmailTemplate, {});
