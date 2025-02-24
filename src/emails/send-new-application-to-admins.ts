@@ -44,6 +44,7 @@ export const sendNewApplicationToAdminsHandler =
         applicationDate: `${DateTime.fromJSDate(organization.createdAt)
           .setZone('Asia/Tokyo')
           .toFormat('yyyy/M/d HH:mm')} JST`,
+        //TODO: remove hardcoded url
         applicationDetailsUrl: `https://dev.geekle-admin.nodeblocks.dev/applications/${organization.id}`,
       },
     );

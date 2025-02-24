@@ -42,6 +42,7 @@ export const sendApplicationApproveDenyHandler = async (
 
   if (wasApproved) {
     subject = '[Geekle] 利用申請が承認されました';
+     //TODO: remove hardcoded url
     templateEmailBody = util.buildContentFromTemplateFile(approvedEmailTemplate, {});
   } else {
     subject = '[Geekle] 利用申請が却下されました';
