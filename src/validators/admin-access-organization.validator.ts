@@ -1,10 +1,4 @@
-import {
-  adapter as adapterSdk,
-  BaseErrorCode,
-  security,
-  util,
-  NBError,
-} from '@basaldev/blocks-backend-sdk';
+import * as sdk from '@basaldev/blocks-backend-sdk';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import partial from 'lodash.partial';
 
@@ -18,11 +12,11 @@ import partial from 'lodash.partial';
 export const setAdminOrganizationValidators = (
   adapter: defaultAdapter.OrganizationDefaultAdapter,
 ) => {
-  adapter = adapterSdk.setValidator(
+  adapter = sdk.adapter.setValidator(
     adapter,
     'getOrganization',
     'authorization',
-    security.some(
+    sdk.security.some(
       adapter.dependencies.userAPI.createIsAdminUserValidator(
         adapter.authSecrets,
       ),
@@ -43,33 +37,33 @@ export const setAdminOrganizationValidators = (
           );
 
         if (organization?.status === 'normal') {
-          return util.StatusCodes.OK;
+          return sdk.util.StatusCodes.OK;
         }
 
-        throw new NBError({
-          code: BaseErrorCode.noPermission,
+        throw new sdk.NBError({
+          code: sdk.BaseErrorCode.noPermission,
           message: 'Not allowed to access this organization',
         });
       },
     ),
   );
 
-  adapter = adapterSdk.setValidator(
+  adapter = sdk.adapter.setValidator(
     adapter,
     'listOrganizations',
     'authorization',
-    security.some(
+    sdk.security.some(
       adapter.dependencies.userAPI.createIsAdminUserValidator(
         adapter.authSecrets,
       ),
     ),
   );
 
-  adapter = adapterSdk.setValidator(
+  adapter = sdk.adapter.setValidator(
     adapter,
     'updateOrganization',
     'authorization',
-    security.some(
+    sdk.security.some(
       adapter.dependencies.userAPI.createIsAdminUserValidator(
         adapter.authSecrets,
       ),
@@ -83,11 +77,11 @@ export const setAdminOrganizationValidators = (
       ),
     ),
   );
-  adapter = adapterSdk.setValidator(
+  adapter = sdk.adapter.setValidator(
     adapter,
     'updateOrganization',
     'validateUserCanUpdateField',
-    security.some(
+    sdk.security.some(
       partial(
         defaultAdapter.validateUserAllowsField,
         adapter.authSecrets,

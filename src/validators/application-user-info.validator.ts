@@ -1,15 +1,9 @@
-import {
-  adapter as adapterSdk,
-  NBError,
-  util,
-  security,
-  BaseErrorCode,
-} from '@basaldev/blocks-backend-sdk';
+import * as sdk from '@basaldev/blocks-backend-sdk';
 import {CustomFieldsValidator} from '../types';
 
 export const applicationRequiredFieldsValidator: CustomFieldsValidator =
   adapter => {
-    const validator: security.Predicate = async (logger, context) => {
+    const validator: sdk.security.Predicate = async (logger, context) => {
       const {application_user_info} = context.body.customFields;
 
       const requiredFields = [
@@ -21,17 +15,17 @@ export const applicationRequiredFieldsValidator: CustomFieldsValidator =
 
       for (const field of requiredFields) {
         if (!application_user_info[field]) {
-          throw new NBError({
-            code: BaseErrorCode.wrongParameter,
-            httpCode: util.StatusCodes.BAD_REQUEST,
+          throw new sdk.NBError({
+            code: sdk.BaseErrorCode.wrongParameter,
+            httpCode: sdk.util.StatusCodes.BAD_REQUEST,
             message: `${field} is missing from application_user_info.`,
           });
         }
       }
 
-      return util.StatusCodes.OK;
+      return sdk.util.StatusCodes.OK;
     };
-    adapter = adapterSdk.setValidator(
+    adapter = sdk.adapter.setValidator(
       adapter,
       'createOrganization',
       'application_required_fields_create',

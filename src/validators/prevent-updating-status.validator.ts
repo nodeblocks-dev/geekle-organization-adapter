@@ -1,25 +1,19 @@
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
-import {
-  adapter as adapterSdk,
-  NBError,
-  util,
-  security,
-  BaseErrorCode,
-} from '@basaldev/blocks-backend-sdk';
+import * as sdk from '@basaldev/blocks-backend-sdk';
 import {CustomFieldsValidator} from '../types';
 
 export const preventUpdatingStatusValidator: CustomFieldsValidator =
   adapter => {
-    const validator: security.Predicate = async (logger, context) => {
+    const validator: sdk.security.Predicate = async (logger, context) => {
       const {params, body} = context;
       const {orgId} = params as {orgId: string};
 
       const organization =
         await adapter.dataServices.organization.getOrganization(orgId);
       if (!organization) {
-        throw new NBError({
-          code: BaseErrorCode.notFound,
-          httpCode: util.StatusCodes.NOT_FOUND,
+        throw new sdk.NBError({
+          code: sdk.BaseErrorCode.notFound,
+          httpCode: sdk.util.StatusCodes.NOT_FOUND,
           message: 'Organization not found.',
         });
       }
@@ -29,17 +23,17 @@ export const preventUpdatingStatusValidator: CustomFieldsValidator =
           defaultAdapter.AUDIT_STATUS_WAITING_FOR_REVIEW &&
         body.auditStatus
       ) {
-        throw new NBError({
-          code: BaseErrorCode.wrongParameter,
-          httpCode: util.StatusCodes.BAD_REQUEST,
+        throw new sdk.NBError({
+          code: sdk.BaseErrorCode.wrongParameter,
+          httpCode: sdk.util.StatusCodes.BAD_REQUEST,
           message: 'Audit status cannot be updated.',
         });
       }
 
-      return util.StatusCodes.OK;
+      return sdk.util.StatusCodes.OK;
     };
 
-    adapter = adapterSdk.setValidator(
+    adapter = sdk.adapter.setValidator(
       adapter,
       'updateOrganization',
       'prevent_updating_status_update',

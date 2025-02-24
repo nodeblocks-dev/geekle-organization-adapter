@@ -1,12 +1,5 @@
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
-import {
-  type Logger,
-  adapter as adapterSDK,
-  util,
-  security,
-  NBError,
-  BaseErrorCode,
-} from '@basaldev/blocks-backend-sdk';
+import * as sdk from '@basaldev/blocks-backend-sdk';
 import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import partial from 'lodash.partial';
@@ -18,9 +11,9 @@ const rejectedEmailTemplate = path.join(__dirname, 'templates', 'rejected-applic
 
 export const sendApplicationApproveDenyHandler = async (
   adapter: defaultAdapter.OrganizationDefaultAdapter,
-  logger: Logger,
-  context: adapterSDK.AdapterHandlerContext,
-  response: adapterSDK.AdapterHandlerResponse,
+  logger: sdk.Logger,
+  context: sdk.adapter.AdapterHandlerContext,
+  response: sdk.adapter.AdapterHandlerResponse,
 ) => {
   let templateEmailBody = '';
   let subject = '';
@@ -43,10 +36,10 @@ export const sendApplicationApproveDenyHandler = async (
   if (wasApproved) {
     subject = '[Geekle] 利用申請が承認されました';
      //TODO: remove hardcoded url
-    templateEmailBody = util.buildContentFromTemplateFile(approvedEmailTemplate, {});
+    templateEmailBody = sdk.util.buildContentFromTemplateFile(approvedEmailTemplate, {});
   } else {
     subject = '[Geekle] 利用申請が却下されました';
-    templateEmailBody = util.buildContentFromTemplateFile(rejectedEmailTemplate, {});
+    templateEmailBody = sdk.util.buildContentFromTemplateFile(rejectedEmailTemplate, {});
   }
 
   const didSend = await mailService().sendMail({
@@ -66,7 +59,7 @@ export const sendApplicationApproveDenyHandler = async (
   }
 
   if (wasApproved) {
-    const fromUserId = await security.getUserIdFromToken(
+    const fromUserId = await sdk.security.getUserIdFromToken(
       {
         authEncSecret: adapter.authSecrets.authEncSecret,
         authSignSecret: adapter.authSecrets.authSignSecret,
@@ -82,8 +75,8 @@ export const sendApplicationApproveDenyHandler = async (
       role: 'owner',
     });
     if (!invitation) {
-      throw new NBError({
-        code: BaseErrorCode.internalServerError,
+      throw new sdk.NBError({
+        code: sdk.BaseErrorCode.internalServerError,
         message: 'Failed to create invitation',
       });
     }
@@ -95,7 +88,7 @@ export const sendApplicationApproveDenyHandler = async (
 export async function sendApplicationApproveDeny(
   adapter: defaultAdapter.OrganizationDefaultAdapter,
 ): Promise<defaultAdapter.OrganizationDefaultAdapter> {
-  return adapterSDK.addHandlerSideEffect(
+  return sdk.adapter.addHandlerSideEffect(
     adapter,
     'updateOrganization',
     partial(sendApplicationApproveDenyHandler, adapter),

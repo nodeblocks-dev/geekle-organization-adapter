@@ -1,11 +1,5 @@
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
-import {
-  type Logger,
-  adapter as adapterSDK,
-  util,
-  NBError,
-  BaseErrorCode,
-} from '@basaldev/blocks-backend-sdk';
+import * as sdk from '@basaldev/blocks-backend-sdk';
 import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import {DateTime} from 'luxon';
@@ -17,9 +11,9 @@ const newApplicationEmailTemplate = path.join(__dirname, 'templates', 'new-appli
 export const sendNewApplicationToAdminsHandler =
   (adapter: defaultAdapter.OrganizationDefaultAdapter) =>
   async (
-    logger: Logger,
-    context: adapterSDK.AdapterHandlerContext,
-    response: adapterSDK.AdapterHandlerResponse,
+    logger: sdk.Logger,
+    context: sdk.adapter.AdapterHandlerContext,
+    response: sdk.adapter.AdapterHandlerResponse,
   ) => {
     const organization = response.data as OrganizationResponse;
     const results = await adapter.dependencies.userAPI.getUsers({
@@ -29,8 +23,8 @@ export const sendNewApplicationToAdminsHandler =
     });
 
     if (!results) {
-      throw new NBError({
-        code: BaseErrorCode.notFound,
+      throw new sdk.NBError({
+        code: sdk.BaseErrorCode.notFound,
         message: 'There was an error fetching admins.',
       });
     }
@@ -38,7 +32,7 @@ export const sendNewApplicationToAdminsHandler =
       return response;
     }
 
-    const html = util.buildContentFromTemplateFile(newApplicationEmailTemplate,
+    const html = sdk.util.buildContentFromTemplateFile(newApplicationEmailTemplate,
       {
         companyName: organization.name,
         applicationDate: `${DateTime.fromJSDate(organization.createdAt)
@@ -72,7 +66,7 @@ export const sendNewApplicationToAdminsHandler =
 export async function sendNewApplicationToAdmins(
   adapter: defaultAdapter.OrganizationDefaultAdapter,
 ): Promise<defaultAdapter.OrganizationDefaultAdapter> {
-  return adapterSDK.addHandlerSideEffect(
+  return sdk.adapter.addHandlerSideEffect(
     adapter,
     'createOrganization',
     sendNewApplicationToAdminsHandler(adapter),

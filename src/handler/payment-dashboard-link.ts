@@ -1,11 +1,4 @@
-/* eslint-disable no-case-declarations */
-import {
-  BaseErrorCode,
-  Logger,
-  NBError,
-  util,
-} from '@basaldev/blocks-backend-sdk';
-import {AdapterHandlerContext} from '@basaldev/blocks-backend-sdk/dist/adapter';
+import * as sdk from '@basaldev/blocks-backend-sdk';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import {createStripeAPI} from '../sideEffects';
 
@@ -21,7 +14,7 @@ export function createPaymentDashboardLink(
   adapter: defaultAdapter.OrganizationDefaultAdapter,
   returnURL: string,
 ) {
-  return async (logger: Logger, context: AdapterHandlerContext) => {
+  return async (logger: sdk.Logger, context: sdk.adapter.AdapterHandlerContext) => {
     const stripeAPI = createStripeAPI();
     const body = context.body;
     const dataService = adapter.dataServices.organization;
@@ -36,8 +29,8 @@ export function createPaymentDashboardLink(
     };
     let org: defaultAdapter.OrganizationEntity;
     const errorResponse = {
-      code: BaseErrorCode.internalServerError,
-      httpCode: util.StatusCodes.INTERNAL_SERVER_ERROR,
+      code: sdk.BaseErrorCode.internalServerError,
+      httpCode: sdk.util.StatusCodes.INTERNAL_SERVER_ERROR,
       message: 'Error: failed to generate a dashboard link',
     };
 
@@ -53,17 +46,17 @@ export function createPaymentDashboardLink(
         },
       );
       if (!data.result[0]) {
-        throw new NBError(errorResponse);
+        throw new sdk.NBError(errorResponse);
       }
       org = data.result[0];
     } catch (error) {
       logger.error('Error: getting organization data', error);
-      throw new NBError(errorResponse);
+      throw new sdk.NBError(errorResponse);
     }
 
     if (typeof org?.customFields?.payment_customer_id !== 'string') {
       logger.error('Error: getting organization payment_customer_id');
-      throw new NBError(errorResponse);
+      throw new sdk.NBError(errorResponse);
     }
 
     try {
@@ -74,7 +67,7 @@ export function createPaymentDashboardLink(
       });
       if (typeof portalSession.return_url !== 'string') {
         logger.error('Error: creating getting return_url');
-        throw new NBError(errorResponse);
+        throw new sdk.NBError(errorResponse);
       }
       result = {
         url: portalSession.url,
@@ -83,7 +76,7 @@ export function createPaymentDashboardLink(
       };
     } catch (error) {
       logger.error('Error: creating a dashboard link', error);
-      throw new NBError(errorResponse);
+      throw new sdk.NBError(errorResponse);
     }
 
     return {
