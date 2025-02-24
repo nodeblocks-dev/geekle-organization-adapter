@@ -4,6 +4,9 @@ import {getEnvString} from '../helper';
 import Stripe from 'stripe';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import {ApplicationUserInfoCustomFields} from '../types';
+import path from 'path';
+
+const paymentCompleteEmailTemplate = path.join(__dirname, 'templates', 'payment-complete.html');
 
 export const sendPaymentComplete = async (
   invoice: Stripe.Invoice,
@@ -15,7 +18,7 @@ export const sendPaymentComplete = async (
   const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
   const templateEmailBody = util.buildContentFromTemplateFile(
-    'src/emails/templates/payment-complete.html',
+    paymentCompleteEmailTemplate,
     {
       invoiceLink: invoice.hosted_invoice_url,
     },

@@ -7,6 +7,9 @@ import {
 import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import {OrganizationResponse} from '../types';
+import path from 'path';
+
+const newApplicationEmailTemplate = path.join(__dirname, 'templates', 'new-application.html');
 
 export const sendApplicationConfirmationEmailToUserHandler: util.HandlerSideEffect<
   null
@@ -17,10 +20,7 @@ export const sendApplicationConfirmationEmailToUserHandler: util.HandlerSideEffe
 ) => {
   const organization = response.data as OrganizationResponse;
 
-  const html = util.buildContentFromTemplateFile(
-    'src/emails/templates/new-application.html',
-    {},
-  );
+  const html = util.buildContentFromTemplateFile(newApplicationEmailTemplate, {});
   const subject = '[Geekle] 利用申請を受け付けました';
   const to =
     organization.customFields.application_user_info.contact_email_address;

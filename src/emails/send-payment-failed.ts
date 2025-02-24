@@ -4,6 +4,9 @@ import {getEnvString} from '../helper';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import Stripe from 'stripe';
 import {ApplicationUserInfoCustomFields} from '../types';
+import path from 'path';
+
+const paymentFailedEmailTemplate = path.join(__dirname, 'templates', 'payment-failed.html');
 
 export const sendPaymentFailed = async (
   invoice: Stripe.Invoice,
@@ -15,7 +18,7 @@ export const sendPaymentFailed = async (
   const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
   const templateEmailBody = util.buildContentFromTemplateFile(
-    'src/emails/templates/payment-failed.html',
+    paymentFailedEmailTemplate,
     {
       paymentLink: getEnvString('ADAPTER_CUSTOM_CUSTOMER_PORTAL_URL', ''),
     },

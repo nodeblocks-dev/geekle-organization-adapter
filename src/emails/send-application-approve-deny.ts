@@ -11,6 +11,10 @@ import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import partial from 'lodash.partial';
 import {OrganizationResponse} from '../types';
+import path from 'path';
+
+const approvedEmailTemplate = path.join(__dirname, 'templates', 'approved-application.html');
+const rejectedEmailTemplate = path.join(__dirname, 'templates', 'rejected-application.html');
 
 export const sendApplicationApproveDenyHandler = async (
   adapter: defaultAdapter.OrganizationDefaultAdapter,
@@ -38,16 +42,10 @@ export const sendApplicationApproveDenyHandler = async (
 
   if (wasApproved) {
     subject = '[Geekle] 利用申請が承認されました';
-    templateEmailBody = util.buildContentFromTemplateFile(
-      'src/emails/templates/approved-application.html',
-      {},
-    );
+    templateEmailBody = util.buildContentFromTemplateFile(approvedEmailTemplate, {});
   } else {
     subject = '[Geekle] 利用申請が却下されました';
-    templateEmailBody = util.buildContentFromTemplateFile(
-      'src/emails/templates/rejected-application.html',
-      {},
-    );
+    templateEmailBody = util.buildContentFromTemplateFile(rejectedEmailTemplate, {});
   }
 
   const didSend = await mailService().sendMail({

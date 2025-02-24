@@ -10,6 +10,9 @@ import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import {DateTime} from 'luxon';
 import {OrganizationResponse} from '../types';
+import path from 'path';
+
+const newApplicationEmailTemplate = path.join(__dirname, 'templates', 'new-application-to-admins.html');
 
 export const sendNewApplicationToAdminsHandler =
   (adapter: defaultAdapter.OrganizationDefaultAdapter) =>
@@ -35,8 +38,7 @@ export const sendNewApplicationToAdminsHandler =
       return response;
     }
 
-    const html = util.buildContentFromTemplateFile(
-      'src/emails/templates/new-application-to-admins.html',
+    const html = util.buildContentFromTemplateFile(newApplicationEmailTemplate,
       {
         companyName: organization.name,
         applicationDate: `${DateTime.fromJSDate(organization.createdAt)
