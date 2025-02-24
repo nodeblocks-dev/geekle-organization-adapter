@@ -9,8 +9,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_STRIPE_API_KEY",
       "required": true,
-      "defaultValue": "",
-      "example": "sk_test_1234567890"
+      "defaultValue": ""
     },
     {
       "displayName": "Stripe webhook secret",
@@ -18,8 +17,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_STRIPE_WEBHOOK_SECRET",
       "required": true,
-      "defaultValue": "",
-      "example": "whsec_1234567890"
+      "defaultValue": ""
     },
     {
       "displayName": "Stripe price Id",
@@ -27,8 +25,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_SUBSCRIPTION_PRICE_ID",
       "required": true,
-      "defaultValue": "",
-      "example": "price_1234567890"
+      "defaultValue": ""
     },
     {
       "displayName": "Free trial period in months",
@@ -36,8 +33,7 @@
       "type": "number",
       "name": "ADAPTER_CUSTOM_FREE_TRIAL_PERIOD_IN_MONTHS",
       "required": true,
-      "defaultValue": 1,
-      "example": "1"
+      "defaultValue": 1
     },
     {
       "displayName": "Stripe customer portal URL",
@@ -45,8 +41,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_CUSTOMER_PORTAL_URL",
       "required": true,
-      "defaultValue": "",
-      "example": "https://example.com"
+      "defaultValue": ""
     },
     {
       "displayName": "Stripe customer portal return URL",
@@ -54,8 +49,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_CUSTOMER_PORTAL_RETURN_URL",
       "required": true,
-      "defaultValue": "",
-      "example": "https://example.com"
+      "defaultValue": ""
     },
     {
       "displayName": "Sendgrid API key",
@@ -63,8 +57,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_SENDGRID_API_KEY",
       "required": false,
-      "defaultValue": "",
-      "example": "SG.1234567890"
+      "defaultValue": ""
     },
     {
       "displayName": "Email sender",
@@ -72,8 +65,7 @@
       "type": "string",
       "name": "ADAPTER_CUSTOM_EMAIL_SENDER",
       "required": false,
-      "defaultValue": "",
-      "example": "dev@example.dev"
+      "defaultValue": ""
     }
   ]
 }
