@@ -104,7 +104,7 @@ export async function adapterCreated(
   updatedAdapter = setAdminOrganizationValidators(updatedAdapter);
   updatedAdapter = await setSideEffectHandlers(updatedAdapter);
 
-  updatedAdapter = sdk.adapter.setEnabledAdapterMethods(adapter, [
+  updatedAdapter = sdk.adapter.setEnabledAdapterMethods(updatedAdapter, [
     'getOrganization',
     'createOrganization',
     'listOrganizationsForUser',
