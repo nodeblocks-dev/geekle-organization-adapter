@@ -22,6 +22,7 @@ export function beforeCreateAdapter(
 ] {
   const updatedOptions: defaultAdapter.OrganizationDefaultAdapterOptions = {
     ...currentOptions,
+    authenticate: sdk.security.defaultCookieAuth,
     customFields: {
       organization: [
         {
