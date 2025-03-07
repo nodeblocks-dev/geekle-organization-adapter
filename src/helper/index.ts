@@ -33,7 +33,7 @@ export function getAdminUserApi(adapter: defaultAdapter.OrganizationDefaultAdapt
       },
       adapter.adapterName
     ),
-    security.defaultCookieAuth
+    security.defaultBearerAuth
   );
 }
 
