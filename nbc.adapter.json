@@ -82,6 +82,14 @@
       "name": "ADAPTER_CUSTOM_EMAIL_SENDER",
       "required": false,
       "defaultValue": ""
+    },
+    {
+      "displayName": "Admin user endpoint",
+      "description": "Admin user endpoint for the organization",
+      "type": "string",
+      "name": "ADAPTER_CUSTOM_ADMIN_USER_ENDPOINT",
+      "required": true,
+      "defaultValue": ""
     }
   ]
 }
