@@ -29,7 +29,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
         });
       }
       
-      const payload = context.raw.buffer;
+      const payload = context.body;
       
       const event = stripeSDK.webhooks.constructEvent(
         payload,
