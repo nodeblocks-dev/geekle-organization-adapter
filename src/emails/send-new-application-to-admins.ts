@@ -1,7 +1,7 @@
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import * as sdk from '@basaldev/blocks-backend-sdk';
 import {mailService} from '../sideEffects';
-import {getEnvString} from '../helper';
+import {getAdminUserApi, getEnvString} from '../helper';
 import {DateTime} from 'luxon';
 import {OrganizationResponse} from '../types';
 import {newApplicationToAdminsTemplate} from './templates/new-application-to-admins';
@@ -14,7 +14,10 @@ export const sendNewApplicationToAdminsHandler =
     response: sdk.adapter.AdapterHandlerResponse,
   ) => {
     const organization = response.data as OrganizationResponse;
-    const results = await adapter.dependencies.userAPI.getUsers({
+
+    const adminUserRestSdk = getAdminUserApi(adapter);
+
+    const results = await adminUserRestSdk.getUsers({
       queryOptions: {
         filter: "typeId eq '100'",
       },
