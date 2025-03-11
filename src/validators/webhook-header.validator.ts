@@ -37,7 +37,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
       
       return sdk.util.StatusCodes.OK;
     } catch (err) {
-      logger.warn("Error: the body doesn't match the verified payload");
+      logger.warn("Error: the body doesn't match the verified payload", err);
       throw new sdk.NBError({
         code: sdk.BaseErrorCode.wrongParameter,
         httpCode: sdk.util.StatusCodes.UNAUTHORIZED,
