@@ -9,7 +9,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
   const stripeSDK = createStripeAPI();
   return async (logger: sdk.Logger, context: sdk.adapter.AdapterHandlerContext) => {
     // Check if the signature is present in the headers
-    const signature = context?.headers['stripe-signature'] || '';
+    const signature = context?.raw.req.headers['stripe-signature'] || '';
 
     if (!signature || typeof signature !== 'string') {
       logger.warn('Error: stripe-signature is missing from headers');
@@ -20,16 +20,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
       });
     }
     try {
-      if (!context?.raw?.req || !context.raw.req.body) {
-        logger.warn('Error: Request body is missing');
-        throw new sdk.NBError({
-          code: sdk.BaseErrorCode.wrongParameter,
-          httpCode: sdk.util.StatusCodes.BAD_REQUEST,
-          message: 'Error: Request body is missing',
-        });
-      }
-      
-      const payload = context.body;
+      const payload = context.raw.req.body;
       
       const event = stripeSDK.webhooks.constructEvent(
         payload,
