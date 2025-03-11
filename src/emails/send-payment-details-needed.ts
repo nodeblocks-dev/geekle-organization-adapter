@@ -5,13 +5,7 @@ import Stripe from 'stripe';
 import {DateTime} from 'luxon';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import {ApplicationUserInfoCustomFields} from '../types';
-import path from 'path';
-
-const paymentDetailsNeededEmailTemplate = path.join(
-  __dirname,
-  'templates',
-  'payment-details-needed.html',
-);
+import {paymentDetailsNeededTemplate} from './templates/payment-details-needed';
 
 export const sendPaymentDetailsNeeded = async (
   subscription: Stripe.Subscription,
@@ -24,8 +18,10 @@ export const sendPaymentDetailsNeeded = async (
 
   const trialEndDate =
     subscription.trial_end ?? subscription.current_period_end;
-  const templateEmailBody = util.buildContentFromTemplateFile(
-    paymentDetailsNeededEmailTemplate,
+
+  const subject = paymentDetailsNeededTemplate.subject;
+  const templateEmailBody = util.buildContentFromTemplateString(
+    paymentDetailsNeededTemplate.bodyTemplate,
     {
       subscriptionStartDate: `${DateTime.fromJSDate(
         new Date(trialEndDate * 1000),
@@ -35,7 +31,6 @@ export const sendPaymentDetailsNeeded = async (
       paymentLink: getEnvString('ADAPTER_CUSTOM_CUSTOMER_PORTAL_URL', ''),
     },
   );
-  const subject = '[Geekle] クレジットカードの登録が必要です';
 
   return mailService().sendMail({
     from,

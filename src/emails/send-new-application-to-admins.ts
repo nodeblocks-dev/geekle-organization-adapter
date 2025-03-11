@@ -4,9 +4,7 @@ import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import {DateTime} from 'luxon';
 import {OrganizationResponse} from '../types';
-import path from 'path';
-
-const newApplicationEmailTemplate = path.join(__dirname, 'templates', 'new-application-to-admins.html');
+import {newApplicationToAdminsTemplate} from './templates/new-application-to-admins';
 
 export const sendNewApplicationToAdminsHandler =
   (adapter: defaultAdapter.OrganizationDefaultAdapter) =>
@@ -31,8 +29,8 @@ export const sendNewApplicationToAdminsHandler =
     if (results.value.length === 0) {
       return response;
     }
-
-    const html = sdk.util.buildContentFromTemplateFile(newApplicationEmailTemplate,
+    const subject = newApplicationToAdminsTemplate.subject;
+    const html = sdk.util.buildContentFromTemplateString(newApplicationToAdminsTemplate.bodyTemplate,
       {
         companyName: organization.name,
         applicationDate: `${DateTime.fromJSDate(organization.createdAt)
@@ -41,7 +39,6 @@ export const sendNewApplicationToAdminsHandler =
         applicationDetailsUrl: `${getEnvString('ADAPTER_CUSTOM_ADMIN_SITE_URL', '')}/applications/${organization.id}`,
       },
     );
-    const subject = '[Geekle] 利用申請を受領しました';
     const to = results.value.map(user => user.email);
     const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
     const mailData = {

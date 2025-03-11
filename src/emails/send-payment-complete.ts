@@ -4,9 +4,7 @@ import {getEnvString} from '../helper';
 import Stripe from 'stripe';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import {ApplicationUserInfoCustomFields} from '../types';
-import path from 'path';
-
-const paymentCompleteEmailTemplate = path.join(__dirname, 'templates', 'payment-complete.html');
+import {paymentCompleteTemplate} from './templates/payment-complete'; 
 
 export const sendPaymentComplete = async (
   invoice: Stripe.Invoice,
@@ -17,13 +15,13 @@ export const sendPaymentComplete = async (
   const to = applicationUserInfo.contact_email_address;
   const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
-  const templateEmailBody = util.buildContentFromTemplateFile(
-    paymentCompleteEmailTemplate,
+  const subject = paymentCompleteTemplate.subject(invoice.id);
+  const templateEmailBody = util.buildContentFromTemplateString(
+    paymentCompleteTemplate.bodyTemplate,
     {
       invoiceLink: invoice.hosted_invoice_url,
     },
   );
-  const subject = `[Geekle] ${invoice.id} の支払いが完了しました`;
 
   return mailService().sendMail({
     from,

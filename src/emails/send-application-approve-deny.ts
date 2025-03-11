@@ -4,10 +4,9 @@ import {mailService} from '../sideEffects';
 import {getEnvString} from '../helper';
 import partial from 'lodash.partial';
 import {OrganizationResponse} from '../types';
-import path from 'path';
+import {approvedApplicationTemplate} from './templates/approved-application';
+import {rejectedApplicationTemplate} from './templates/rejected-application';
 
-const approvedEmailTemplate = path.join(__dirname, 'templates', 'approved-application.html');
-const rejectedEmailTemplate = path.join(__dirname, 'templates', 'rejected-application.html');
 
 export const sendApplicationApproveDenyHandler = async (
   adapter: defaultAdapter.OrganizationDefaultAdapter,
@@ -34,13 +33,13 @@ export const sendApplicationApproveDenyHandler = async (
     context.body.auditStatus === defaultAdapter.AUDIT_STATUS_APPROVED;
 
   if (wasApproved) {
-    subject = '[Geekle] 利用申請が承認されました';
-    templateEmailBody = sdk.util.buildContentFromTemplateFile(approvedEmailTemplate, {
+    subject = approvedApplicationTemplate.subject;
+    templateEmailBody = sdk.util.buildContentFromTemplateString(approvedApplicationTemplate.bodyTemplate, {
       supplySiteUrl: getEnvString('ADAPTER_CUSTOM_SUPPLY_SITE_URL', ''),
     });
   } else {
-    subject = '[Geekle] 利用申請が却下されました';
-    templateEmailBody = sdk.util.buildContentFromTemplateFile(rejectedEmailTemplate, {});
+    subject = rejectedApplicationTemplate.subject;
+    templateEmailBody = sdk.util.buildContentFromTemplateString(rejectedApplicationTemplate.bodyTemplate, {});
   }
 
   const didSend = await mailService().sendMail({

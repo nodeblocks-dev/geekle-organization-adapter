@@ -4,9 +4,8 @@ import {getEnvString} from '../helper';
 import {defaultAdapter} from '@basaldev/blocks-organization-service';
 import Stripe from 'stripe';
 import {ApplicationUserInfoCustomFields} from '../types';
-import path from 'path';
+import {paymentFailedTemplate} from './templates/payment-failed';
 
-const paymentFailedEmailTemplate = path.join(__dirname, 'templates', 'payment-failed.html');
 
 export const sendPaymentFailed = async (
   invoice: Stripe.Invoice,
@@ -17,13 +16,13 @@ export const sendPaymentFailed = async (
   const to = applicationUserInfo.contact_email_address;
   const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
-  const templateEmailBody = util.buildContentFromTemplateFile(
-    paymentFailedEmailTemplate,
+  const templateEmailBody = util.buildContentFromTemplateString(
+    paymentFailedTemplate.bodyTemplate,
     {
       paymentLink: getEnvString('ADAPTER_CUSTOM_CUSTOMER_PORTAL_URL', ''),
     },
   );
-  const subject = `[Geekle] ${invoice.id}の支払いに失敗しました`;
+  const subject = paymentFailedTemplate.subject(invoice.id);
 
   return mailService().sendMail({
     from,
