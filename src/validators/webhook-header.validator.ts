@@ -21,12 +21,16 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
     }
     try {
       const payload = context.raw.req.body;
-      
+      logger.info('Payload', { payload });
+      logger.info('Signature', { signature });
+      logger.info('Webhook Secret', { webhookSecret });
       const event = stripeSDK.webhooks.constructEvent(
         payload,
         signature,
         webhookSecret
       );
+      logger.info('Event', { event });
+      
       
       // Set the constructed event as the body for downstream handlers
       context.body = event;
