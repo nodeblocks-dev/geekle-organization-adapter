@@ -68,18 +68,27 @@ export const sendApplicationApproveDenyHandler = async (
       context,
       logger,
     );
-    const invitation = await adapter.dependencies.userAPI.createInvitation({
-      email: to,
-      fromUserId,
-      orgId: organization.id,
-      role: 'owner',
-    });
-    if (!invitation) {
+    try {
+      const invitation = await adapter.dependencies.userAPI.createInvitation({
+        email: to,
+        fromUserId,
+        orgId: organization.id,
+        role: 'owner',
+      });
+      if (!invitation) {
+        throw new sdk.NBError({
+          code: sdk.BaseErrorCode.internalServerError,
+          message: 'Failed to create invitation',
+        });
+      }
+    } catch (error) {
       throw new sdk.NBError({
         code: sdk.BaseErrorCode.internalServerError,
         message: 'Failed to create invitation',
       });
     }
+ 
+   
   }
 
   return response;

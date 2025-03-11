@@ -20,12 +20,27 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
       });
     }
     try {
-      const reqWithBuffer = context?.raw?.req as unknown as {buffer: Buffer};
-      await stripeSDK.webhooks.constructEvent(
-        reqWithBuffer.buffer,
+      if (!context?.raw?.req || !context.raw.req.body) {
+        logger.warn('Error: Request body is missing');
+        throw new sdk.NBError({
+          code: sdk.BaseErrorCode.wrongParameter,
+          httpCode: sdk.util.StatusCodes.BAD_REQUEST,
+          message: 'Error: Request body is missing',
+        });
+      }
+      
+      const payload = context.raw.req.body;
+      const rawBody = typeof payload === 'string' ? payload : JSON.stringify(payload);
+      
+      const event = stripeSDK.webhooks.constructEvent(
+        rawBody,
         signature,
-        webhookSecret,
+        webhookSecret
       );
+      
+      // Set the constructed event as the body for downstream handlers
+      context.body = event;
+      
       return sdk.util.StatusCodes.OK;
     } catch (err) {
       logger.warn("Error: the body doesn't match the verified payload");
