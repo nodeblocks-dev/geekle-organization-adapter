@@ -9,7 +9,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
   const stripeSDK = createStripeAPI();
   return async (logger: sdk.Logger, context: sdk.adapter.AdapterHandlerContext) => {
     // Check if the signature is present in the headers
-    const signature = context?.raw?.req?.headers['stripe-signature'] || '';
+    const signature = context?.headers['stripe-signature'] || '';
 
     if (!signature || typeof signature !== 'string') {
       logger.warn('Error: stripe-signature is missing from headers');
@@ -29,11 +29,10 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
         });
       }
       
-      const payload = context.raw.req.body;
-      const rawBody = typeof payload === 'string' ? payload : JSON.stringify(payload);
+      const payload = context.raw.buffer;
       
       const event = stripeSDK.webhooks.constructEvent(
-        rawBody,
+        payload,
         signature,
         webhookSecret
       );
