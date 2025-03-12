@@ -21,7 +21,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
     }
     try {
       // Try to use the raw buffer first, if available
-      let payload: string | Buffer = context.raw.buffer;
+      let payload: string | Buffer = context.raw.req.body;
       
       // If the buffer is empty but we have a parsed body, we need to handle this differently
       if ((!payload || (Buffer.isBuffer(payload) && payload.length === 0)) && context.raw.req.body) {
