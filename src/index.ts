@@ -140,6 +140,7 @@ export async function beforeStartService(
   currentOptions: ServiceOpts,
 ): Promise<StartServiceArgs> {
   const adapter = await currentOptions.adapter;
+
   const updatedOptions: ServiceOpts = {
     ...currentOptions,
     customRoutes: [
