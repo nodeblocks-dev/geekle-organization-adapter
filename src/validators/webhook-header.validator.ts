@@ -53,9 +53,6 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
         signature,
         webhookSecret
       );
-      logger.info('Event', { event });
-      
-      
       // Set the constructed event as the body for downstream handlers
       context.body = event;
       
