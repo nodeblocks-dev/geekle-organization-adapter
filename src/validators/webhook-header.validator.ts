@@ -20,7 +20,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
       });
     }
     try {
-      const payload = JSON.stringify(context.raw.req.body);
+      const payload = context.raw.buffer;
       logger.info('Payload', { payload });
       logger.info('Signature', { signature });
       logger.info('Webhook Secret', { webhookSecret });
