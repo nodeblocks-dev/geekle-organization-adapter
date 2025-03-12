@@ -47,10 +47,7 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
           });
         }
       }
-      
-      logger.info('Payload', { payload });
-      logger.info('Signature', { signature });
-      logger.info('Webhook Secret', { webhookSecret });
+
       const event = stripeSDK.webhooks.constructEvent(
         payload,
         signature,
