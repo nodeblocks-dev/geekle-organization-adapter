@@ -90,6 +90,14 @@
       "name": "ADAPTER_CUSTOM_ADMIN_USER_ENDPOINT",
       "required": true,
       "defaultValue": ""
+    },
+    {
+      "displayName": "NPM KEY",
+      "description": "NPM KEY for the organization",
+      "type": "string",
+      "name": "BASALDEV_AUTH_TOKEN",
+      "required": true,
+      "defaultValue": ""
     }
   ]
 }
