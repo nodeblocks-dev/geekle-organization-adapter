@@ -1,10 +1,10 @@
 
 
 export const rejectedApplicationTemplate = {
-    subject: 'Geekle] 利用申請が承認されました',
+    subject: '[Geekle] 利用申請が却下されました',
     bodyTemplate: `
                     <p>Geekleをご利用いただきありがとうございます。</p>
-                    <p>今回の利用申請は却下されました。</p>
+                    <p>残念ながら、今回の利用申請は却下されました。</p>
 
                     <p>本メールは送信専用のアドレスです。</p>
                     <p>このメールに心当たりがない場合は、お問い合わせください。</p>

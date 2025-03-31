@@ -1,10 +1,11 @@
 export const approvedApplicationTemplate = {
-    subject: 'Geekle] 利用申請が承認されました',
+    subject: '[Geekle] 利用申請が承認されました',
     bodyTemplate: `
                     <p>Geekleをご利用いただきありがとうございます。</p>
                     <p>利用申請が承認されました。</p>
 
-                    <a href="{{supplySiteUrl}}">[ホームURL]</a>からログインし、 サービスを開始してください。
+                    <p>アカウント登録のご案内は別のメールでお送りします。</p>
+
                     <p>本メールは送信専用のアドレスです。</p>
                     <p>このメールに心当たりがない場合は、お問い合わせください。</p>
 
