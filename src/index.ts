@@ -23,6 +23,7 @@ export function beforeCreateAdapter(
   const updatedOptions: defaultAdapter.OrganizationDefaultAdapterOptions = {
     ...currentOptions,
     authenticate: sdk.security.defaultBearerAuth,
+    autoApprove: true,
     customFields: {
       organization: [
         {
