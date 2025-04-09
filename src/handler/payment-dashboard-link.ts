@@ -26,6 +26,12 @@ export function createPaymentDashboardLink(
       returnURL: string;
       //The time at which the session was created.
       createdAt: number;
+      priceAmount: number;
+      priceCurrency: string;
+      // The date of the next scheduled billing (end of current period)
+      nextBillingDate: number;
+      // The anchor day of the month for billing
+      billingCycleDay: number;
     };
     let org: defaultAdapter.OrganizationEntity;
     const errorResponse = {
@@ -59,12 +65,32 @@ export function createPaymentDashboardLink(
       throw new sdk.NBError(errorResponse);
     }
 
+    if (typeof org?.customFields?.subscription_id !== 'string') {
+      logger.error('Error: getting organization subscription_id');
+      throw new sdk.NBError(errorResponse);
+    }
+
     try {
       const customerId: string = org.customFields.payment_customer_id;
+      const subId: string = org.customFields.subscription_id;
+
+      const subscription = await stripeAPI.subscriptions.retrieve(subId);
+
+      const priceId = subscription.items.data[0].plan.id;
+      const priceData = await stripeAPI.prices.retrieve(priceId);
+
       const portalSession = await stripeAPI.billingPortal.sessions.create({
         customer: customerId,
         return_url: returnURL,
       });
+
+      // Get the billing cycle anchor date (recurring day of month)
+      const billingCycleAnchor = new Date(subscription.billing_cycle_anchor * 1000);
+      const billingCycleDay = billingCycleAnchor.getUTCDate();
+
+      // Next billing date is the end of the current period
+      const nextBillingDate = subscription.current_period_end;
+
       if (typeof portalSession.return_url !== 'string') {
         logger.error('Error: creating getting return_url');
         throw new sdk.NBError(errorResponse);
@@ -73,6 +99,10 @@ export function createPaymentDashboardLink(
         url: portalSession.url,
         returnURL: portalSession.return_url,
         createdAt: portalSession.created,
+        priceAmount: priceData.unit_amount,
+        priceCurrency: priceData.currency,
+        nextBillingDate: nextBillingDate,
+        billingCycleDay: billingCycleDay
       };
     } catch (error) {
       logger.error('Error: creating a dashboard link', error);
