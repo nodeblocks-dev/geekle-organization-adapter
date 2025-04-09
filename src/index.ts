@@ -168,7 +168,7 @@ export async function beforeStartService(
               authEncSecret: adapter.authSecrets.authEncSecret,
               authSignSecret: adapter.authSecrets.authSignSecret,
             },
-            sdk.security.defaultCookieAuth,
+            sdk.security.defaultBearerAuth,
           ),
           sdk.security.createIsMeValidator(
             {
@@ -179,7 +179,7 @@ export async function beforeStartService(
               name: 'userId',
               type: 'body',
             },
-            sdk.security.defaultCookieAuth,
+            sdk.security.defaultBearerAuth,
           ),
         ],
       },
