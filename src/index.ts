@@ -120,7 +120,6 @@ export async function adapterCreated(
 
   return updatedAdapter;
 }
-
 export function beforeCreateService(
   currentConfigs: OrganizationAppConfig,
 ): OrganizationAppConfig {
