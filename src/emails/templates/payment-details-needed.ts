@@ -9,7 +9,7 @@ export const paymentDetailsNeededTemplate = {
                     <p>引き続きサービスをご利用いただくためには、カード登録が必要です。</p>
                     <p>以下のリンクからカード情報をご登録ください。</p>
 
-                    <a href="{{paymentLink}}">[URL]</a>
+                    <a href="{{paymentLink}}">[カード登録URL]</a>
 
                     <p>本メールは送信専用のアドレスです。</p>
                     <p>このメールに心当たりがない場合は、お問い合わせください。</p>

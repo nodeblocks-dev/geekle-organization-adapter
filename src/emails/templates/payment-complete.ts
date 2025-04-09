@@ -1,12 +1,12 @@
 
 export const paymentCompleteTemplate = {
-    subject: (invoiceId: string) => `[Geekle] ${invoiceId} の支払いが完了しました`,
+    subject: (invoiceId: string) => `[Geekle] ${invoiceId}の支払いが完了しました`,
     bodyTemplate: `
                     <p>Geekleをご利用いただきありがとうございます。</p>
                     <p>月次お支払いが完了しましたので、お知らせいたします。</p>
 
                     <p>詳細は以下のリンクからご確認ください。</p>
-                    <a href="{{invoiceLink}}">{{invoiceLink}}</a>
+                    <a href="{{invoiceLink}}">[支払い詳細URL]</a>
 
                     <p>本メールは送信専用のアドレスです。</p>
                     <p>このメールに心当たりがない場合は、お問い合わせください。</p>
