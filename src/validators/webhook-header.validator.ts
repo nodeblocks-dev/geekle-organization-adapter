@@ -20,17 +20,20 @@ export function createIsWebHookAuthenticateValidator(webhookSecret: string) {
       });
     }
     try {
-      // Try to use the raw buffer first, if available
 
       logger.error({
         contextRAW: context.raw.req.body,
       })
 
-      logger.error({
+      logger.warn({
         contextBUFFER: context.raw.buffer,
       })
 
-      let payload: string | Buffer = context.raw.req.body || context.raw.buffer;
+      logger.info({
+        contextBUFFER: context,
+      })
+
+      let payload: string | Buffer = context.raw.buffer || context.raw.req.body;
       
       const event = stripeSDK.webhooks.constructEvent(
         payload,
