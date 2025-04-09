@@ -14,11 +14,11 @@
   "dependencies": {
     "@basaldev/blocks-backend-sdk": "^3.3.0",
     "@basaldev/blocks-default-adapter-api": "^3.6.0",
-    "@basaldev/blocks-organization-service": "^3.0.3",
+    "@basaldev/blocks-organization-service": "^",
     "@types/luxon": "^3.4.2",
     "lodash.partial": "^4.2.1",
     "luxon": "^3.5.0",
-    "stripe": "^17.6.0"
+    "stripe": "^16.8.0"
   },
   "devDependencies": {
     "@basaldev/nodeblocks-cloud-sdk": "^0.4.0",
