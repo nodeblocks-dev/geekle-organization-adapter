@@ -14,6 +14,7 @@
 - Set `Supply site url`, 'Admin site url`
 - Set up stripewebhook, add priceID and API key for payments. Stripe webhook must send this events `invoice.payment_failed, `invoice.paid`, `customer.subscription.created`, `customer.subscription.trial_will_end`, `customer.subscription.updated`
 - Set `User Service Endpoint` to `Supply Sser Endpoint URL`
+- Set `Bucket Name`. Before - create storage inside NBC, add permission to GCP
 
 ## 📖 Table of Contents
 - [Introduction](#🔰-introduction)
