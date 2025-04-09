@@ -74,7 +74,7 @@ export const setSubscriptionDataHandler = async (
         trial_period_days: isNaN(trialMonths)
           ? 1
           : Number(
-              DateTime.now().plus({months: 3}).diffNow('days').days.toFixed(0),
+              DateTime.now().plus({months: trialMonths}).diffNow('days').days.toFixed(0),
             ),
         trial_settings: {
           end_behavior: {
