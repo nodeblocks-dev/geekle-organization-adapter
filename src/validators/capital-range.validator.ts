@@ -6,10 +6,9 @@ export const capitalRangeValidator: CustomFieldsValidator = adapter => {
     const {capital_range} = context.body.customFields ?? {};
     const capitalRangeValues = [
       'lt1000000',
-      '1000000-3000000',
-      '3000000-5000000',
-      '5000000-10000000',
-      'gt10000000',
+      '1000000-9990000',
+      '10000000-99900000',
+      'gt100000000',
     ];
 
     if (!capital_range || capitalRangeValues.includes(capital_range)) {
