@@ -7,7 +7,7 @@ export const capitalRangeValidator: CustomFieldsValidator = adapter => {
     const capitalRangeValues = [
       'lt1000000',
       '1000000-9990000',
-      '10000000-99900000',
+      '10000000-99990000',
       'gt100000000',
     ];
 
