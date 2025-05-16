@@ -12,7 +12,7 @@
 - Set `SendGrid API key` and `Sender email address`
 - Set `Admin user endpoint`
 - Set `Supply site url`, 'Admin site url`
-- Set up stripewebhook, add priceID and API key for payments. Stripe webhook must send this events `invoice.payment_failed, `invoice.paid`, `customer.subscription.created`, `customer.subscription.trial_will_end`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`
+- Set up stripewebhook, add priceID and API key for payments. Stripe webhook must send this events `invoice.payment_failed, `invoice.paid`, `customer.subscription.created`, `customer.subscription.trial_will_end`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `invoice.payment_failed`
 - Set `User Service Endpoint` to `Supply Sser Endpoint URL`
 - Set `Bucket Name`. Before - create storage inside NBC, add permission to GCP
 
