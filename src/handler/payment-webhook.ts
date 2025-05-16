@@ -7,6 +7,12 @@ import {sendPaymentComplete} from '../emails/send-payment-complete';
 import {sendPaymentDetailsNeeded} from '../emails/send-payment-details-needed';
 import {sendPaymentFailed} from '../emails/send-payment-failed';
 
+const needsPaymentUpdating = (subscriptionUpdatedData: stripe.Subscription) => {
+  return !['active', 'trialing'].includes(
+    subscriptionUpdatedData.status,
+  );
+};
+
 export function createWebhookHandler(
   adapter: defaultAdapter.OrganizationDefaultAdapter,
 ) {
@@ -121,76 +127,83 @@ export function createWebhookHandler(
           );
         }
         break;
-      case 'customer.subscription.updated':
+      case 'customer.subscription.updated': {
         const subscriptionUpdatedData = data as stripe.Subscription;
-        const orgFromSubscriptionUpdated = await dataService.getOrganization(
+        const organization = await dataService.getOrganization(
           subscriptionUpdatedData.metadata.organization_id,
         );
 
-        if (!orgFromSubscriptionUpdated) {
+        if (!organization) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionUpdatedData.metadata.organization_id} but it does not exist`,
           );
           return {status: 204};
         }
-        const needsPaymentUpdating = !['active', 'trialing'].includes(
-          subscriptionUpdatedData.status,
-        );
+        const needsPaymentMethodSetup = needsPaymentUpdating(subscriptionUpdatedData);
 
         await dataService.updateOrganization(
-          orgFromSubscriptionUpdated.id,
+          organization.id,
           {
             customFields: {
-              ...orgFromSubscriptionUpdated.customFields,
-              needs_payment_method_setup: needsPaymentUpdating,
+              ...organization.customFields,
+              needs_payment_method_setup: needsPaymentMethodSetup,
               subscription_status: subscriptionUpdatedData.status,
             },
           },
         );
         break;
-      case 'customer.subscription.deleted':
+      }
+      case 'customer.subscription.deleted': {
         const subscriptionDeletedData = data as stripe.Subscription;
-        const orgFromSubscriptionDeleted = await dataService.getOrganization(
+        const organization = await dataService.getOrganization(
           subscriptionDeletedData.metadata.organization_id,
         );
-        if (!orgFromSubscriptionDeleted) {
+        if (!organization) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionDeletedData.metadata.organization_id} but it does not exist`,
           );
           return {status: 204};
         }
+        const needsPaymentMethodSetup = needsPaymentUpdating(subscriptionDeletedData);
+
         await dataService.updateOrganization(
-          orgFromSubscriptionDeleted.id,
+          organization.id,
           {
             customFields: {
-              ...orgFromSubscriptionDeleted.customFields,
+              ...organization.customFields,
               subscription_status: subscriptionDeletedData.status,
               subscription_id: null,
+              needs_payment_method_setup: needsPaymentMethodSetup,
             },
           },
         );
         break;
-      case 'customer.subscription.paused':
+      }
+      case 'customer.subscription.paused': {
         const subscriptionStatusData = data as stripe.Subscription;
-        const orgFromSubscriptionStatus = await dataService.getOrganization(
+        const organization = await dataService.getOrganization(
           subscriptionStatusData.metadata.organization_id,
         );
-        if (!orgFromSubscriptionStatus) {
+        if (!organization) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionStatusData.metadata.organization_id} but it does not exist`,
           );
           return {status: 204};
         }
+        const needsPaymentMethodSetup = needsPaymentUpdating(subscriptionStatusData);
+
         await dataService.updateOrganization(
-          orgFromSubscriptionStatus.id,
+          organization.id,
           {
             customFields: {
-              ...orgFromSubscriptionStatus.customFields,
+              ...organization.customFields,
               subscription_status: subscriptionStatusData.status,
+              needs_payment_method_setup: needsPaymentMethodSetup,
             },
           },
         );
         break;
+      }
     }
     return {status: 204};
   };
