@@ -24,7 +24,7 @@ export function createWebhookHandler(
     logger.info('Webhook Event: ', event.type);
 
     switch (event.type) {
-      case 'invoice.payment_failed':
+      case 'invoice.payment_failed': {
         const invoiceFailedData = data as stripe.Invoice;
         const subscriptionDetailsFromFailedInvoice =
           invoiceFailedData.subscription_details?.metadata;
@@ -51,7 +51,8 @@ export function createWebhookHandler(
           );
         }
         break;
-      case 'invoice.paid':
+      }
+      case 'invoice.paid': {
         const invoicePaidData = data as stripe.Invoice;
         const subscriptionDetailsFromInvoice = invoicePaidData.subscription_details?.metadata;
 
@@ -83,34 +84,36 @@ export function createWebhookHandler(
           );
         }
         break;
-      case 'customer.subscription.created':
+      }
+      case 'customer.subscription.created': {
         const subscriptionCreatedData = data as stripe.Subscription;
-        const orgFromSubscriptionCreated = await dataService.getOrganization(
+        const organization = await dataService.getOrganization(
           subscriptionCreatedData.metadata.organization_id,
         );
-        if (!orgFromSubscriptionCreated) {
+        if (!organization) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionCreatedData.metadata.organization_id} but it does not exist`,
           );
           return {status: 204};
         }
         await dataService.updateOrganization(
-          subscriptionCreatedData.metadata.organization_id,
+          organization.id,
           {
             customFields: {
-              ...orgFromSubscriptionCreated.customFields,
+              ...organization.customFields,
               subscription_id: subscriptionCreatedData.id,
               subscription_status: subscriptionCreatedData.status,
             },
           },
         );
         break;
-      case 'customer.subscription.trial_will_end':
+      }
+      case 'customer.subscription.trial_will_end': {
         const subscriptionWillEndData = data as stripe.Subscription;
-        const orgFromSubscriptionWillEnd = await dataService.getOrganization(
+        const organization = await dataService.getOrganization(
           subscriptionWillEndData.metadata.organization_id,
         );
-        if (!orgFromSubscriptionWillEnd) {
+        if (!organization) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionWillEndData.metadata.organization_id} but it does not exist`,
           );
@@ -119,7 +122,7 @@ export function createWebhookHandler(
         try {
           await sendPaymentDetailsNeeded(
             subscriptionWillEndData,
-            orgFromSubscriptionWillEnd,
+            organization,
           );
         } catch (error) {
           logger.warn(
@@ -127,6 +130,7 @@ export function createWebhookHandler(
           );
         }
         break;
+      }
       case 'customer.subscription.updated': {
         const subscriptionUpdatedData = data as stripe.Subscription;
         const organization = await dataService.getOrganization(
