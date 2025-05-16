@@ -15,7 +15,10 @@ export const sendPaymentComplete = async (
   const to = applicationUserInfo.contact_email_address;
   const from = getEnvString('ADAPTER_CUSTOM_EMAIL_SENDER', '');
 
-  const subject = paymentCompleteTemplate.subject(invoice.id);
+  const date = formatDateWithKangi(new Date(invoice.created * 1000).toISOString());
+
+  const subject = paymentCompleteTemplate.subject(date);
+
   const templateEmailBody = util.buildContentFromTemplateString(
     paymentCompleteTemplate.bodyTemplate,
     {
@@ -29,4 +32,14 @@ export const sendPaymentComplete = async (
     subject,
     to,
   });
+};
+
+
+const formatDateWithKangi = (dateString?: string): string => {
+  if (!dateString) return '-';
+
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${year}年${month}月`;
 };
