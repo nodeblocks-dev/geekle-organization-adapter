@@ -172,7 +172,6 @@ export function createWebhookHandler(
             customFields: {
               ...organization.customFields,
               subscription_status: subscriptionDeletedData.status,
-              subscription_id: null,
               needs_payment_method_setup: needsPaymentMethodSetup,
             },
           },
