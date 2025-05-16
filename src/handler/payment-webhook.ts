@@ -152,6 +152,49 @@ export function createWebhookHandler(
         );
         logger.info('updatedOrg', updatedOrg);
         break;
+      case 'customer.subscription.deleted':
+        const subscriptionDeletedData = data as stripe.Subscription;
+        const orgFromSubscriptionDeleted = await dataService.getOrganization(
+          subscriptionDeletedData.metadata.organization_id,
+        );
+        if (!orgFromSubscriptionDeleted) {
+          logger.warn(
+            `Error: Attempted to update organization with ID ${subscriptionDeletedData.metadata.organization_id} but it does not exist`,
+          );
+          return {status: 204};
+        }
+        await dataService.updateOrganization(
+          orgFromSubscriptionDeleted.id,
+          {
+            customFields: {
+              ...orgFromSubscriptionDeleted.customFields,
+              subscription_status: subscriptionDeletedData.status,
+              subscription_id: null,
+            },
+          },
+        );
+        break;
+      case 'customer.subscription.paused':
+        const subscriptionStatusData = data as stripe.Subscription;
+        const orgFromSubscriptionStatus = await dataService.getOrganization(
+          subscriptionStatusData.metadata.organization_id,
+        );
+        if (!orgFromSubscriptionStatus) {
+          logger.warn(
+            `Error: Attempted to update organization with ID ${subscriptionStatusData.metadata.organization_id} but it does not exist`,
+          );
+          return {status: 204};
+        }
+        await dataService.updateOrganization(
+          orgFromSubscriptionStatus.id,
+          {
+            customFields: {
+              ...orgFromSubscriptionStatus.customFields,
+              subscription_status: subscriptionStatusData.status,
+            },
+          },
+        );
+        break;
     }
     return {status: 204};
   };
