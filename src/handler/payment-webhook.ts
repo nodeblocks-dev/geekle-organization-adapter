@@ -127,8 +127,6 @@ export function createWebhookHandler(
           subscriptionUpdatedData.metadata.organization_id,
         );
 
-        logger.info('orgFromSubscriptionUpdated', orgFromSubscriptionUpdated);
-
         if (!orgFromSubscriptionUpdated) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionUpdatedData.metadata.organization_id} but it does not exist`,
@@ -138,9 +136,8 @@ export function createWebhookHandler(
         const needsPaymentUpdating = !['active', 'trialing'].includes(
           subscriptionUpdatedData.status,
         );
-        logger.info('needsPaymentUpdating', needsPaymentUpdating);
 
-        const updatedOrg = await dataService.updateOrganization(
+        await dataService.updateOrganization(
           orgFromSubscriptionUpdated.id,
           {
             customFields: {
@@ -150,7 +147,6 @@ export function createWebhookHandler(
             },
           },
         );
-        logger.info('updatedOrg', updatedOrg);
         break;
       case 'customer.subscription.deleted':
         const subscriptionDeletedData = data as stripe.Subscription;
