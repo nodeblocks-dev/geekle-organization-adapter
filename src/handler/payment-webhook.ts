@@ -16,6 +16,7 @@ export function createWebhookHandler(
     const data = event.data.object;
 
     logger.info('Webhook Event: ', event.type);
+
     switch (event.type) {
       case 'invoice.payment_failed':
         const invoiceFailedData = data as stripe.Invoice;
@@ -46,8 +47,8 @@ export function createWebhookHandler(
         break;
       case 'invoice.paid':
         const invoicePaidData = data as stripe.Invoice;
-        const subscriptionDetailsFromInvoice =
-          invoicePaidData.subscription_details?.metadata;
+        const subscriptionDetailsFromInvoice = invoicePaidData.subscription_details?.metadata;
+
         if (!subscriptionDetailsFromInvoice) {
           logger.warn(
             `Error: Attempted to find organization for invoice ${invoicePaidData.id} but it does not exist`,
@@ -125,6 +126,9 @@ export function createWebhookHandler(
         const orgFromSubscriptionUpdated = await dataService.getOrganization(
           subscriptionUpdatedData.metadata.organization_id,
         );
+
+        logger.info('orgFromSubscriptionUpdated', orgFromSubscriptionUpdated);
+
         if (!orgFromSubscriptionUpdated) {
           logger.warn(
             `Error: Attempted to update organization with ID ${subscriptionUpdatedData.metadata.organization_id} but it does not exist`,
@@ -134,8 +138,10 @@ export function createWebhookHandler(
         const needsPaymentUpdating = !['active', 'trialing'].includes(
           subscriptionUpdatedData.status,
         );
-        await dataService.updateOrganization(
-          subscriptionUpdatedData.metadata.organization_id,
+        logger.info('needsPaymentUpdating', needsPaymentUpdating);
+
+        const updatedOrg = await dataService.updateOrganization(
+          orgFromSubscriptionUpdated.id,
           {
             customFields: {
               ...orgFromSubscriptionUpdated.customFields,
@@ -144,6 +150,7 @@ export function createWebhookHandler(
             },
           },
         );
+        logger.info('updatedOrg', updatedOrg);
         break;
     }
     return {status: 204};
