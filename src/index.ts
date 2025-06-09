@@ -125,6 +125,7 @@ export function beforeCreateService(
 ): OrganizationAppConfig {
   const updatedConfigs: OrganizationAppConfig = {
     ...currentConfigs,
+    jsonLimit: '1mb',
   };
 
   return updatedConfigs;
