@@ -4,17 +4,20 @@
 <p align="center">Templates for creating the custom adapter of Nodeblocks services on Nodeblocks Cloud</p>
 
 ## 📖 Geekle Adapter basic NBC setup
-- Setup CORS credentials if needed. To allow any origin use `^.*$` regex
-- Enable compression
-- Enable cookies parser
-- Set `Authentication encrypt` and `Authentication sign secret` for all adapters
-- Set `Database endpoint`
-- Set `SendGrid API key` and `Sender email address`
-- Set `Admin user endpoint`
-- Set `Supply site url`, 'Admin site url`
-- Set up stripewebhook, add priceID and API key for payments. Stripe webhook must send this events `invoice.payment_failed, `invoice.paid`, `customer.subscription.created`, `customer.subscription.trial_will_end`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `invoice.payment_failed`
-- Set `User Service Endpoint` to `Supply Sser Endpoint URL`
-- Set `Bucket Name`. Before - create storage inside NBC, add permission to GCP
+- Setup CORS credentials if needed. To allow any origin use `^.*$` regex.
+- Set `Authentication encrypt` and `Authentication sign secret`. Should be the same for all adapters.
+- Set `Database endpoint`.
+- Set `SendGrid API key` and `Sender email address`.
+- Set `Admin User Endpoint`.
+- Set `User Service Endpoint` to `Supply User Endpoint URL`
+- Set `Supply site url`, 'Admin site url`.
+- Set `Bucket Name` to `geekle`. Before - create storage inside NBC, add permission to GCP through @Marty.
+- Set `Stripe secret key`. [Stripe API keys](https://dashboard.stripe.com/test/apikeys)
+- Set up stripe webhook [Stripe Webhooks](https://dashboard.stripe.com/test/webhooks). Stripe webhook must send this events `invoice.payment_failed`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.trial_will_end`, `invoice.created`, `invoice.paid`, `customer.created`, `customer.subscription.created`, `customer.subscription.updated`.
+- Set `Free trial period in months` for example 3. It could be any integer number.
+- Set `PriceID` to subscription price ID. For example: [priceID](https://dashboard.stripe.com/test/prices/price_1RBrCuBaniZlgp33bjoCdLwX), where id is `price_1RBrCuBaniZlgp33bjoCdLwX`. 
+- Set `Stripe customer portal URL`. Get it from [Stripe customer portal URL](https://dashboard.stripe.com/test/settings/billing/portal). For example `https://billing.stripe.com/p/login/test_aEU5kI8oadZCdm83cc`.
+- Set `Stripe customer portal return URL` to Geekle `Supply site url`.
 
 ## 📖 Table of Contents
 - [Introduction](#🔰-introduction)

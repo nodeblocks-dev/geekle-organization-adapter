@@ -125,6 +125,8 @@ export function beforeCreateService(
 ): OrganizationAppConfig {
   const updatedConfigs: OrganizationAppConfig = {
     ...currentConfigs,
+    enableCompression: true,
+    enableCookieParser: true,
     jsonLimit: '2mb',
   };
 
